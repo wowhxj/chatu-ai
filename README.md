@@ -63,15 +63,28 @@ With `package-vc`:
 (require 'chatu-ai)
 ```
 
-With `straight.el`:
+With `use-package` + `:vc` (Emacs 30+):
 
 ```elisp
 (use-package chatu-ai
-  :straight (chatu-ai :type git :host github :repo "wowhxj/chatu-ai")
-  :after chatu)
+  :vc (:url "https://github.com/wowhxj/chatu-ai")
+  :after chatu
+  ;; pick your agent (a symbol, not a string); claude is the default
+  :custom (chatu-ai-agent 'claude))
 ```
 
 ## Customization
+
+Select the agent by setting `chatu-ai-agent` to a **symbol** (a quoted
+name, not a string):
+
+```elisp
+(setq chatu-ai-agent 'claude)   ; or 'codex, or 'opencode
+```
+
+Note the leading quote: `'claude` is right, `"claude"` is wrong — the
+value is looked up as a symbol key in `chatu-ai-agents`, so a string
+raises `unknown agent`.
 
 | Variable | Default | Meaning |
 |---|---|---|
