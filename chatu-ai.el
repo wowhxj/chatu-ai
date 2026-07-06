@@ -57,7 +57,7 @@
 (defcustom chatu-ai-agents
   '((claude   "claude"   ("-p")             ("--permission-mode" "acceptEdits"))
     (codex    "codex"    ("exec" "--full-auto") ())
-    (opencode "opencode" ("run")            ()))
+    (opencode "opencode" ("run")            ("--dangerously-skip-permissions")))
   "Known headless coding agents and how to invoke them.
 Each entry is (SYMBOL PROGRAM BEFORE-ARGS AFTER-ARGS): the command
 run for a prompt is PROGRAM, then BEFORE-ARGS, then the prompt string,
